@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h2 style="text-align: center;">All Students</h2>
+
+    <a href="{% url 'student_add' %}">➕ Add Student</a>
+
+    <div class="table-container">
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>City</th>
+                <th>Actions</th>
+            </tr>
+            {% for s in students %}
+            <tr>
+                <td>{{s.id}}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.age }}</td>
+                <td>{{ s.city }}</td>
+                <td class="actions">
+                    <a href="{% url 'student_edit' s.id %}">✏️ Edit</a>
+                    <a href="{% url 'student_delete' s.id %}">❌ Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+            
+        </table>
+    </div>
+</body>
+</html>
